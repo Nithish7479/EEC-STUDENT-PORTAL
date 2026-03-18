@@ -1,0 +1,229 @@
+.students {
+  padding: 20px;
+}
+
+.students h2 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+
+.course-select {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  
+  
+}
+
+.course-select label {
+  font-weight: 600;
+  
+}
+
+.course-select select {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #bdc3c7;
+  min-width: 220px;
+  
+}
+
+.course-summary {
+  margin: 15px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #071c60;
+  border: 1px solid #d5d8dc;
+}
+
+.course-summary h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.course-summary p {
+  margin: 2px 0;
+  color: #fff;
+}
+
+.students-title {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+.student-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.student-form .form-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+}
+
+.student-form input {
+  margin-right: 10px;
+  padding: 5px;
+}
+
+.student-form .input-like-box {
+  display: inline-block;
+  background: #f8f9fa;
+  border: 1px solid #bdc3c7;
+  font-family: monospace;
+  font-weight: 600;
+  font-size: 1rem;
+  min-width: 140px;
+}
+
+.student-form .form-field label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.student-form .form-error {
+  color: #c0392b;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+form button {
+  padding: 5px 15px;
+  border-radius: 10px;
+}
+
+.add-student-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: none;
+  background-color: white;
+  color: #34495e;
+  cursor: pointer;
+}
+
+.add-student-btn .material-symbols-rounded {
+  font-size: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ecf0f1;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #05090c;
+  text-align: left;
+}
+
+th {
+  background-color: #34495e;
+  color: #fff;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.code-box,
+.roll-box {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: monospace;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Error toast - right bottom, card style (same as courses) */
+.error-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+
+.error-toast-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #2c1810;
+  color: #ffccbc;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  border-left: 4px solid #e53935;
+  min-width: 300px;
+  max-width: 420px;
+}
+
+.error-toast-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.error-toast-body {
+  flex: 1;
+}
+
+.error-toast-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.error-toast-list li {
+  margin-bottom: 4px;
+}
+
+.error-toast-list li:last-child {
+  margin-bottom: 0;
+}
+
+.error-toast-close {
+  background: transparent;
+  border: none;
+  color: #ffccbc;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.error-toast-close:hover {
+  opacity: 1;
+}
+
+.icon-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button .material-symbols-rounded {
+  font-size: 20px;
+  color: red;
+}

@@ -1,0 +1,339 @@
+.courses-page {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.course-form {
+  background-color: #071c60;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 20px;
+  align-items: end;
+}
+
+.course-form h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  color: white;
+}
+
+.course-form .form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-form label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.course-form input {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.course-form .form-error {
+  color: #ff6666;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.course-form .code-preview .code-box {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  padding: 8px 14px 1px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color:black;
+  background-color: white;
+}
+
+.code-box {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  
+}
+
+.course-form .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.course-form button[type='submit'] {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: none;
+  background-color: #e96615;
+  color: #fff;
+  cursor: pointer;
+}
+
+.course-form .form-actions .secondary {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.course-card {
+  background-color:#34495e;
+  color:white;
+  border-radius: 8px;
+  padding: 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.course-card:hover {
+  transform: scale(1.05);
+  background-color: #040c105d;
+}
+.course-card {
+  position: relative;
+}
+
+.delete-icon-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+}
+
+.delete-icon-btn .material-symbols-rounded {
+  font-size: 22px;
+}
+
+.edit-icon-btn {
+  position: absolute;
+  top: 4px;
+  right: 34px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #93c5fd;
+}
+
+.edit-icon-btn .material-symbols-rounded {
+  font-size: 22px;
+}
+
+.course-card .card-content { cursor: pointer; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: min(680px, 100%);
+  background: #566596;
+  border-radius: 14px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 16px;
+  color: #fff;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.modal-close:hover {
+  opacity: 1;
+}
+
+.modal-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 20px;
+  align-items: end;
+}
+
+.modal-form .form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-form label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.modal-form input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+
+.modal-form input:focus {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.modal-form .code-preview {
+  grid-column: 1 / -1;
+}
+
+.modal-form .code-preview .code-box {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fff;
+}
+
+.modal-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.modal-actions button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-actions button[type='submit'] {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: #ffffff;
+}
+
+.modal-actions .secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Error toast - right bottom, card style */
+.error-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+
+.error-toast-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #2c1810;
+  color: #ffccbc;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  border-left: 4px solid #e53935;
+  min-width: 300px;
+  max-width: 420px;
+}
+
+.error-toast-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.error-toast-body {
+  flex: 1;
+}
+
+.error-toast-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.error-toast-list li {
+  margin-bottom: 4px;
+}
+
+.error-toast-list li:last-child {
+  margin-bottom: 0;
+}
+
+.error-toast-close {
+  background: transparent;
+  border: none;
+  color: #ffccbc;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.error-toast-close:hover {
+  opacity: 1;
+}

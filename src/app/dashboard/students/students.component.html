@@ -1,0 +1,96 @@
+<div class="students">
+  
+
+  <!-- Course Dropdown -->
+  <div class="course-select">
+    <label for="course">Select Course</label>
+    <select
+      id="course"
+      name="course"
+      [(ngModel)]="selectedCourseCode"
+      (change)="onCourseChange()"
+    >
+      <option value="" disabled selected>Select a course</option>
+      <option *ngFor="let c of courses$ | async" [value]="c.code">
+        {{ c.name }}
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="course; else noCourse">
+    <div class="course-summary">
+      <h3>{{ course.name }}</h3>
+      <p><strong>Code:</strong> <span class="code-box">{{ course.code }}</span></p>
+      <p><strong>Department:</strong> {{ course.deptname }}</p>
+      <p><strong>Batch:</strong> {{ course.batch }}</p>
+      <p><strong>Duration:</strong> {{ course.duration }} years</p>
+      <p><strong>Total Students:</strong> {{ collegeStudents.length }}</p>
+    </div>
+
+    <h3 class="students-title">Students</h3>
+
+    <!-- Add Student Form -->
+    <form #studentForm="ngForm" (ngSubmit)="addStudent(studentForm)" class="student-form">
+      <div class="form-field">
+      
+        <div class="input-like-box"><span>{{ nextRollNo }}</span></div>
+      </div>
+      <div class="form-field">
+        <input type="text" name="name" [(ngModel)]="newStudent.name" #nameCtrl="ngModel" placeholder="Name" required minlength="2" />
+      </div>
+      <div class="form-field">
+        <input type="text" name="dept" [(ngModel)]="newStudent.dept" #deptCtrl="ngModel" placeholder="Dept" required pattern = "^[A-Za-z\- ]{2,}$">
+ 
+      </div>
+      <div class="form-field">
+        <input type="number" step="1" name="cgpa" [(ngModel)]="newStudent.cgpa" #cgpaCtrl="ngModel" placeholder="CGPA" required min="1" max="10" />
+      </div>
+      <button type="submit" class="add-student-btn" title="Add Student">
+        <span class="material-symbols-rounded">person_add</span>
+      </button>
+    </form>
+
+    <!-- Student Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Roll No</th>
+          <th>Department</th>
+          <th>CGPA</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of collegeStudents; let i = index">
+          <td>{{ student.name }}</td>
+          <td>{{ student.rollno }}</td>
+          <td>{{ student.dept }}</td>
+          <td>{{ student.cgpa }}</td>
+          <td>
+            <button type="button" class="icon-button" (click)="deleteRecord(i)" title="Delete">
+              <span class="material-symbols-rounded">delete</span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noCourse>
+    <p>Please select a course first or create one in Courses page.</p>
+  </ng-template>
+
+  <!-- Error popup card -->
+  <div class="error-toast" *ngIf="toastErrors.length > 0">
+    <div class="error-toast-card">
+      <span class="error-toast-icon">⚠</span>
+      <div class="error-toast-body">
+        <ul class="error-toast-list">
+          <li *ngFor="let msg of toastErrors">{{ msg }}</li>
+        </ul>
+      </div>
+      <button type="button" class="error-toast-close" (click)="closeToast()" aria-label="Close">×</button>
+    </div>
+  </div>
+</div>

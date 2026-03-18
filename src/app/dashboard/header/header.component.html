@@ -1,0 +1,45 @@
+<header class="header">
+  <h1 class="header-title">EEC Student Portal</h1>
+
+  <!-- When not logged in -->
+  <div class="auth-actions" *ngIf="!auth.isAuthenticated(); else profileArea">
+    <button class="pill-button" (click)="navigateTo('login')">
+      <span class="material-symbols-rounded">login</span>
+      <span>Login</span>
+    </button>
+    <button class="pill-button primary" (click)="navigateTo('signup')">
+      <span class="material-symbols-rounded">person_add</span>
+      <span>Sign Up</span>
+    </button>
+  </div>
+
+  <!-- When logged in-->
+  <ng-template #profileArea>
+    <div class="profile-wrapper" (click)="toggleMenu()" tabindex="0">
+      <div class="profile-chip">
+        <span class="avatar-icon material-symbols-rounded">account_circle</span>
+        <div class="profile-text">
+          <!-- <span class="profile-name">{{ currentUserName }}</span> -->
+          
+        </div>
+        <span class="material-symbols-rounded expand-icon">
+          {{ menuOpen ? 'expand_less' : 'expand_more' }}
+        </span>
+      </div>
+
+      <div class="profile-menu" *ngIf="menuOpen">
+        <div class="profile-card-header">
+          <div class="profile-avatar material-symbols-rounded">account_circle</div>
+          <div class="profile-card-text">
+            <div class="profile-name">{{ currentUserName }}</div>
+            <div class="profile-email">{{ currentUserEmail }}</div>
+          </div>
+        </div>
+        <button class="profile-menu-item" (click)="logout(); $event.stopPropagation()">
+          <span class="material-symbols-rounded">logout</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</header>

@@ -1,0 +1,106 @@
+<div class="signup-container">
+  <h2>Create Your Account</h2>
+  <form #signupForm="ngForm" (ngSubmit)="onSignup(signupForm)">
+    
+    <!-- First Name -->
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input 
+        id="firstName" 
+        type="text" 
+        name="firstName" 
+        ngModel 
+        required 
+        placeholder="Enter your first name" />
+      <div class="error" *ngIf="(signupForm.submitted || signupForm.controls['firstName']?.touched) && signupForm.controls['firstName']?.invalid">
+        First name is required.
+      </div>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input 
+        id="lastName" 
+        type="text" 
+        name="lastName" 
+        ngModel 
+        required 
+        placeholder="Enter your last name" />
+      <div class="error" *ngIf="(signupForm.submitted || signupForm.controls['lastName']?.touched) && signupForm.controls['lastName']?.invalid">
+        Last name is required.
+      </div>
+    </div>
+
+    <!-- Contact Number -->
+    <div class="form-group">
+      <label for="contactNumber">Contact Number</label>
+      <input 
+        id="contactNumber" 
+        type="text" 
+        name="contactNumber" 
+        ngModel 
+        required 
+        pattern="[0-9]{10}" 
+        placeholder="10-digit mobile number" />
+      <div class="error" *ngIf="(signupForm.submitted || signupForm.controls['contactNumber']?.touched) && signupForm.controls['contactNumber']?.invalid">
+        <span *ngIf="signupForm.controls['contactNumber']?.errors?.['required']">Contact number is required.</span>
+        <span *ngIf="signupForm.controls['contactNumber']?.errors?.['pattern']">Please enter a valid 10-digit number.</span>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input 
+        id="email" 
+        type="email" 
+        name="email" 
+        ngModel 
+        required 
+        pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        placeholder="e.g. abc@gmail.com" />
+      <div class="error" *ngIf="(signupForm.submitted || signupForm.controls['email']?.touched) && signupForm.controls['email']?.invalid">
+        <span *ngIf="signupForm.controls['email']?.errors?.['required']">Email is required.</span>
+        <span *ngIf="signupForm.controls['email']?.errors?.['pattern']">Enter a valid email (e.g. abc@gmail.com).</span>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input 
+        id="password" 
+        type="password" 
+        name="password" 
+        ngModel 
+        required 
+        minlength="6" 
+        placeholder="Enter password (min 6 chars)" />
+      <div class="error" *ngIf="(signupForm.submitted || signupForm.controls['password']?.touched) && signupForm.controls['password']?.invalid">
+        <span *ngIf="signupForm.controls['password']?.errors?.['required']">Password is required.</span>
+        <span *ngIf="signupForm.controls['password']?.errors?.['minlength']">Password must be at least 6 characters.</span>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input 
+        id="confirmPassword" 
+        type="password" 
+        name="confirmPassword" 
+        ngModel 
+        required 
+        placeholder="Re-enter password" />
+      <div class="error" *ngIf="(signupForm.submitted || signupForm.controls['confirmPassword']?.touched) && (signupForm.controls['confirmPassword']?.invalid || passwordsMismatch(signupForm))">
+        <span *ngIf="signupForm.controls['confirmPassword']?.errors?.['required']">Please confirm your password.</span>
+        <span *ngIf="passwordsMismatch(signupForm)">Passwords do not match.</span>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit">Sign Up</button>
+  </form>
+</div>
+

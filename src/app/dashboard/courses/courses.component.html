@@ -1,0 +1,132 @@
+<div class="courses-page">
+  <!-- Single form for Create & Edit -->
+  <form #courseForm="ngForm" class="course-form" (ngSubmit)="submitCourse(courseForm)">
+    <h2>{{ formTitle }}</h2>
+
+    <div class="form-row">
+      <label for="dept">Department</label>
+      <input
+        id="dept"
+        name="deptname"
+        type="text"
+        [(ngModel)]="newCourse.deptname"
+        #deptname="ngModel"
+        required
+        pattern="^[A-Za-z ]{2,}$"
+        placeholder="e.g. CSE, EEC"
+      />
+      <div class="form-error" *ngIf="(courseForm.submitted || deptname.touched) && deptname.invalid">
+        <span *ngIf="deptname.errors?.['required']">Department is required.</span>
+        <span *ngIf="deptname.errors?.['pattern']">Use 2+ letters (e.g. CSE, EEC, MECH).</span>
+      </div>
+    </div>
+
+    <div class="form-row code-preview">
+      <label>Course Code</label>
+      <div class="code-box"><span class="next-code">{{ displayCourseCode }}</span></div>
+    </div>
+
+    <div class="form-row">
+      <label for="name">Course Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        [(ngModel)]="newCourse.name"
+        (ngModelChange)="onNameChange()"
+        #nameCtrl="ngModel"
+        required
+        placeholder="e.g. Data Structures"
+      />
+      <div class="form-error" *ngIf="(courseForm.submitted || nameCtrl.touched) && nameCtrl.invalid">
+        Course name is required.
+      </div>
+      <div class="form-error" *ngIf="nameError">
+        {{ nameError }}
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="duration">Course Duration</label>
+      <input
+        id="duration"
+        name="duration"
+        type="number"
+        [(ngModel)]="newCourse.duration"
+        #duration="ngModel"
+        required
+        min="1"
+        placeholder="4"
+      />
+      <div class="form-error" *ngIf="(courseForm.submitted || duration.touched) && duration.invalid">
+        <span *ngIf="duration.errors?.['required']">Duration is required.</span>
+        <span *ngIf="duration.errors?.['min']">Minimum 1 year.</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="batch">Batch</label>
+      <input
+        id="batch"
+        name="batch"
+        type="text"
+        [(ngModel)]="newCourse.batch"
+        (ngModelChange)="onBatchChange($event)"
+        #batch="ngModel"
+        required
+        placeholder="YYYY-YYYY"
+        maxlength="9"
+      />
+      <div class="form-error" *ngIf="(courseForm.submitted || batch.touched) && batch.invalid">
+        <span *ngIf="batch.errors?.['required']">Batch is required.</span>
+      </div>
+      <div class="form-error" *ngIf="(courseForm.submitted || batch.touched) && batch.valid && batchError">
+        {{ batchError }}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">{{ selectedCourse ? 'Update Course' : 'Save Course' }}</button>
+      <button type="button" class="secondary" *ngIf="selectedCourse" (click)="clearSelection(); courseForm.resetForm({ duration: 0 })">Cancel</button>
+    </div>
+  </form>
+
+  <!-- Course Grid -->
+  <div class="courses-grid">
+    <div class="course-card" *ngFor="let course of courses$ | async">
+      
+      <button
+        type="button"
+        class="edit-icon-btn"
+        (click)="selectForEdit(course); $event.stopPropagation()"
+        title="Edit course"
+      >
+        <span class="material-symbols-rounded">edit</span>
+      </button>
+      <button type="button" class="delete-icon-btn" (click)="deleteCourse(course); $event.stopPropagation()" title="Delete course">
+        <span class="material-symbols-rounded">delete</span>
+      </button>
+      <div class="card-content">
+        <h3>{{ course.name }}</h3>
+        <p><strong>Code:</strong> {{ course.code }}</p>
+        <p><strong>Department:</strong> {{ course.deptname }}</p>
+        <p><strong>Batch:</strong> {{ course.batch }}</p>
+        <p><strong>Duration:</strong> {{ course.duration }} years</p>
+        <p><strong>Total students:</strong> {{ course.students.length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error popup card -->
+  <div class="error-toast" *ngIf="toastErrors.length > 0">
+    <div class="error-toast-card">
+      <span class="error-toast-icon">⚠</span>
+      <div class="error-toast-body">
+        <ul class="error-toast-list">
+          <li *ngFor="let msg of toastErrors">{{ msg }}</li>
+        </ul>
+      </div>
+      <button type="button" class="error-toast-close" (click)="closeToast()" aria-label="Close">×</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<div class="course-detail" *ngIf="course as c; else noCourse">
+  <h2>Course: {{ c.name }} (<span class="code-box">{{ c.code }}</span>)</h2>
+  <p>Department: {{ c.deptname }}</p>
+  <p>Batch: {{ c.batch }}</p>
+  <p>Duration: {{ c.duration }} years</p>
+  <p>Number of Students Enrolled: {{ c.students.length }}</p>
+
+  <!-- Add Student Form above table -->
+  <form
+    #studentForm="ngForm"
+    class="student-form"
+    (ngSubmit)="addStudent(studentForm)"
+  >
+    <h3>Add Student</h3>
+    <div class="form-row">
+      <div class="form-field">
+        <label>Roll No</label>
+        <div class="input-like-box"><span>{{ nextRollNo }}</span></div>
+      </div>
+      <div class="form-field">
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="newStudent.name"
+          #nameCtrl="ngModel"
+          required
+          minlength="2"
+          placeholder="Name"
+        />
+      </div>
+      <div class="form-field">
+        <input
+          type="text"
+          name="dept"
+          [(ngModel)]="newStudent.dept"
+          #deptCtrl="ngModel"
+          required
+          pattern="^[A-Za-z]{2,}$"
+          placeholder="Department (e.g. CSE)"
+        />
+      </div>
+      <div class="form-field">
+        <input
+          type="number"
+          step="1"
+          name="cgpa"
+          [(ngModel)]="newStudent.cgpa"
+          #cgpaCtrl="ngModel"
+          required
+          min="1"
+          max="10"
+          placeholder="CGPA"
+        />
+      </div>
+      <button type="submit" class="add-student-btn" title="Add Student">
+        <span class="material-symbols-rounded">person_add</span>
+      </button>
+    </div>
+  </form>
+
+  <table *ngIf="c.students.length > 0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Department</th>
+        <th>CGPA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of c.students; let i = index">
+        <td>{{ student.name }}</td>
+        <td><span class="roll-box">{{ student.rollno }}</span></td>
+        <td>{{ student.dept }}</td>
+        <td>{{ student.cgpa }}</td>
+        <td>
+          <button
+            type="button"
+            class="icon-button"
+            title="Delete"
+            (click)="deleteStudent(i)"
+          >
+            <span class="material-symbols-rounded">delete</span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noCourse>
+  <div class="course-detail">
+    <h2>Course not found</h2>
+    <p>The course you are looking for does not exist.</p>
+  </div>
+</ng-template>
+
+<!-- Error popup card -->
+<div class="error-toast" *ngIf="toastErrors.length > 0">
+  <div class="error-toast-card">
+    <span class="error-toast-icon">⚠</span>
+    <div class="error-toast-body">
+      <ul class="error-toast-list">
+        <li *ngFor="let msg of toastErrors">{{ msg }}</li>
+      </ul>
+    </div>
+    <button type="button" class="error-toast-close" (click)="closeToast()" aria-label="Close">×</button>
+  </div>
+</div>

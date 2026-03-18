@@ -1,12 +1,24 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SidebarComponent } from './dashboard/sidebar/sidebar.component';
+import { HeaderComponent } from './dashboard/header/header.component';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, SidebarComponent, HeaderComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('student-portal');
+  
+  private http = inject(HttpClient);
+
+  constructor() {
+  
+    this.http.get('https://jsonplaceholder.typicode.com/posts/1').subscribe(response => {
+      console.log('Response:', response);
+    });
+  }
 }
